@@ -103,7 +103,7 @@ export default function HeroSection() {
     <div id="hero">
       <BootStrip />
 
-      <section style={{ position: 'relative', maxWidth: 1320, margin: '0 auto', padding: '72px 56px 96px' }}>
+      <section className="hero-sec" style={{ position: 'relative', maxWidth: 1320, margin: '0 auto', padding: '88px 56px 120px' }}>
         {/* Eyebrow */}
         <div
           style={{
@@ -115,8 +115,8 @@ export default function HeroSection() {
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
             color: '#FF5A36',
-            marginBottom: 52,
-            animation: 'rise .6s cubic-bezier(.2,.7,.2,1) both',
+            marginBottom: 56,
+            animation: 'enterUp .8s cubic-bezier(.16,1,.3,1) both',
             animationDelay: '.9s',
           }}
         >
@@ -130,7 +130,7 @@ export default function HeroSection() {
             position: 'relative',
             border: '1px solid #0A0B0D',
             background: '#FF5A36',
-            animation: 'rise .7s cubic-bezier(.2,.7,.2,1) both',
+            animation: 'enterUp .9s cubic-bezier(.16,1,.3,1) both',
             animationDelay: '1.05s',
           }}
         >
@@ -178,20 +178,12 @@ export default function HeroSection() {
           <span style={{ position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%)', ...mono, fontSize: 14, color: '#0A0B0D', lineHeight: 1 }}>✦</span>
           <span style={{ position: 'absolute', bottom: -10, left: '50%', transform: 'translateX(-50%)', ...mono, fontSize: 14, color: '#0A0B0D', lineHeight: 1 }}>✦</span>
 
-          {/* Blueprint construction guides */}
-          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
-            <span style={{ position: 'absolute', left: 0, right: 0, top: '34%', height: 1, background: 'rgba(0,0,0,0.18)' }} />
-            <span style={{ position: 'absolute', left: 0, right: 0, top: '67%', height: 1, background: 'rgba(0,0,0,0.18)' }} />
-            <span style={{ position: 'absolute', top: 0, bottom: 0, left: '38%', width: 1, background: 'rgba(0,0,0,0.12)' }} />
-            <span style={{ position: 'absolute', top: 14, left: 14, ...mono, fontSize: 10, letterSpacing: '0.14em', color: 'rgba(0,0,0,0.45)' }}>FIG.01</span>
-          </div>
-
-          <div style={{ position: 'relative', zIndex: 1, padding: '44px 52px 40px' }}>
+          <div className="hero-frame-pad" style={{ position: 'relative', zIndex: 1, padding: '56px 60px 52px' }}>
             <div style={{ ...mono, fontSize: 12, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#0A0B0D', marginBottom: 16 }}>
               ROLE.PRIMARY — INGENIARIUS MACHINARUM
             </div>
 
-            <h1 style={{ margin: 0, ...display, fontSize: 'clamp(52px, 9vw, 128px)', lineHeight: 0.92, letterSpacing: '-0.025em' }}>
+            <h1 className="hero-title" style={{ margin: 0, ...display, fontSize: 'clamp(56px, 10vw, 152px)', lineHeight: 0.9, letterSpacing: '-0.035em' }}>
               <span style={{ color: '#0A0B0D' }}>Sylan</span>
               <br />
               <span style={{ color: 'transparent', WebkitTextStroke: '2px #0A0B0D' }}>Padmakumar</span>
@@ -209,9 +201,9 @@ export default function HeroSection() {
             </h1>
 
             {/* Scrolling ticker + CTA */}
-            <div style={{ display: 'flex', alignItems: 'stretch', border: '1px solid #0A0B0D', marginTop: 36, overflow: 'hidden', background: 'rgba(0,0,0,0.08)' }}>
+            <div style={{ display: 'flex', alignItems: 'stretch', border: '1px solid #0A0B0D', marginTop: 44, overflow: 'hidden', background: 'rgba(0,0,0,0.08)' }}>
               <div style={{ flex: 1, overflow: 'hidden', padding: '12px 18px', borderRight: '1px solid #0A0B0D' }}>
-                <div style={{ display: 'flex', whiteSpace: 'nowrap', animation: 'marquee 22s linear infinite' }}>
+                <div style={{ display: 'flex', whiteSpace: 'nowrap', animation: 'marquee 35s linear infinite' }}>
                   <span style={{ ...mono, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#0A0B0D' }}>{tickerText}</span>
                   <span aria-hidden="true" style={{ ...mono, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#0A0B0D' }}>{tickerText}</span>
                 </div>
@@ -245,8 +237,8 @@ export default function HeroSection() {
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 20,
-            marginTop: 28,
-            animation: 'rise .6s cubic-bezier(.2,.7,.2,1) both',
+            marginTop: 32,
+            animation: 'enterUp .8s cubic-bezier(.16,1,.3,1) both',
             animationDelay: '1.5s',
           }}
         >

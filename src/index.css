@@ -12,6 +12,19 @@
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+
+  /* easing — custom curves only, no CSS keywords */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flow: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* spacing rhythm */
+  --space-section: clamp(7rem, 12vw, 11rem);
+  --space-panel: clamp(1.75rem, 2.5vw, 2.5rem);
+
+  /* orange glow shadows */
+  --glow-soft: 0 12px 48px rgba(255, 90, 54, 0.14);
+  --glow-strong: 0 0 0 1px var(--signal-orange), 0 18px 60px rgba(255, 90, 54, 0.16);
 }
 
 html,
@@ -32,9 +45,36 @@ html {
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-color: var(--line) var(--bg-void);
+}
+
 ::selection {
   background: var(--signal-orange);
   color: var(--bg-void);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--signal-orange);
+  outline-offset: 3px;
+}
+
+/* film grain — felt, not seen */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---------- keyframes ---------- */
@@ -78,6 +118,16 @@ html {
   0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
   50% { transform: scale(1.35) rotate(45deg); opacity: 0.7; }
 }
+@keyframes enterUp {
+  from { opacity: 0; transform: translateY(28px); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* staggered page-load entrance: style={{ '--stagger': '120ms' }} */
+.enter-up {
+  animation: enterUp 0.8s var(--ease-out) both;
+  animation-delay: var(--stagger, 0ms);
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
@@ -86,13 +136,16 @@ html {
 /* ---------- page shell ---------- */
 .page {
   background-color: var(--bg-void);
-  /* blueprint grid: hairline grid with a "+" at each intersection
-     and a single faint dot in the middle of every cell */
+  /* ambient orange glow bleeding from the top, then the blueprint grid:
+     hairline grid with a "+" at each intersection and a single faint dot
+     in the middle of every cell — dialed down so type carries the page */
   background-image:
-    radial-gradient(circle, rgba(244, 242, 234, 0.16) 1px, transparent 1.5px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M48 0V96M0 48H96' stroke='%23FF5A36' stroke-opacity='0.06' stroke-width='1'/%3E%3Cpath d='M48 42V54M42 48H54' stroke='%23FF5A36' stroke-opacity='0.28' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-size: 96px 96px, 96px 96px;
-  background-position: 48px 48px, 0 0;
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgba(255, 90, 54, 0.07), transparent 65%),
+    radial-gradient(circle, rgba(244, 242, 234, 0.1) 1px, transparent 1.5px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M48 0V96M0 48H96' stroke='%23FF5A36' stroke-opacity='0.04' stroke-width='1'/%3E%3Cpath d='M48 42V54M42 48H54' stroke='%23FF5A36' stroke-opacity='0.16' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 100% 100vh, 96px 96px, 96px 96px;
+  background-position: 0 0, 48px 48px, 0 0;
+  background-repeat: no-repeat, repeat, repeat;
   min-height: 100vh;
   font-family: var(--font-body);
   color: var(--paper);
@@ -103,13 +156,16 @@ html {
 .reveal {
   opacity: 0;
   transform: translateY(26px);
+  filter: blur(6px);
   transition:
-    opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out),
+    filter 0.8s var(--ease-out);
 }
 .reveal.on {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -118,6 +174,7 @@ html {
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }
@@ -128,12 +185,12 @@ html {
 .link-light {
   color: var(--paper);
   text-decoration: none;
-  transition: color 0.12s;
+  transition: color 0.25s var(--ease-snap);
 }
 .link-fog {
   color: var(--fog);
   text-decoration: none;
-  transition: color 0.12s;
+  transition: color 0.25s var(--ease-snap);
 }
 .link-light:hover,
 .link-fog:hover {
@@ -146,12 +203,23 @@ html {
   background: transparent;
   color: var(--paper);
   text-decoration: none;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  transition:
+    background 0.3s var(--ease-snap),
+    color 0.3s var(--ease-snap),
+    border-color 0.3s var(--ease-snap),
+    transform 0.35s var(--ease-snap),
+    box-shadow 0.35s var(--ease-snap);
 }
 .btn-ghost:hover {
   background: var(--signal-orange);
   color: var(--bg-void);
   border-color: var(--signal-orange);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-soft);
+}
+.btn-ghost:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.1s;
 }
 
 /* solid orange button/link */
@@ -159,10 +227,19 @@ html {
   background: var(--signal-orange);
   color: var(--bg-void);
   text-decoration: none;
-  transition: background 0.12s;
+  transition:
+    background 0.3s var(--ease-snap),
+    transform 0.35s var(--ease-snap),
+    box-shadow 0.35s var(--ease-snap);
 }
 .btn-solid:hover {
   background: var(--signal-orange-soft);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-soft);
+}
+.btn-solid:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.1s;
 }
 
 /* hero ticker CTA: black block on orange frame */
@@ -170,10 +247,13 @@ html {
   background: var(--bg-void);
   color: var(--signal-orange);
   text-decoration: none;
-  transition: background 0.12s, color 0.12s;
+  transition: background 0.3s var(--ease-snap), color 0.3s var(--ease-snap);
 }
 .hero-cta:hover {
   background: var(--surface-ink);
+}
+.hero-cta:active {
+  transform: scale(0.98);
 }
 
 /* work project card */
@@ -183,12 +263,15 @@ html {
   border: 1px solid var(--line);
   background: rgba(10, 11, 13, 0.94);
   transform: rotate(var(--tilt, 0deg));
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
+  transition:
+    transform 0.45s var(--ease-snap),
+    border-color 0.35s var(--ease-snap),
+    box-shadow 0.45s var(--ease-snap);
 }
 .work-card:hover {
   transform: rotate(0deg) translateY(-8px);
   border-color: var(--signal-orange);
-  box-shadow: 0 0 0 1px var(--signal-orange), 0 18px 60px rgba(255, 90, 54, 0.22);
+  box-shadow: var(--glow-strong);
 }
 .work-card:hover .sheen {
   animation: sheen 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
@@ -198,10 +281,11 @@ html {
 .feed-row {
   color: var(--paper);
   text-decoration: none;
-  transition: background 0.12s;
+  transition: background 0.3s var(--ease-snap), transform 0.35s var(--ease-snap);
 }
 .feed-row:hover {
   background: rgba(255, 90, 54, 0.06);
+  transform: translateX(4px);
 }
 
 /* blog featured carousel prev/next */
@@ -210,12 +294,18 @@ html {
   background: transparent;
   border: 1px solid var(--line);
   color: var(--paper);
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  transition:
+    border-color 0.3s var(--ease-snap),
+    color 0.3s var(--ease-snap),
+    background 0.3s var(--ease-snap);
 }
 .carousel-btn:hover {
   border-color: var(--signal-orange);
   color: var(--signal-orange);
   background: rgba(255, 90, 54, 0.08);
+}
+.carousel-btn:active {
+  transform: scale(0.94);
 }
 
 /* contact social channel row */
@@ -223,12 +313,17 @@ html {
   border: 1px solid var(--line);
   color: var(--paper);
   text-decoration: none;
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  transition:
+    border-color 0.3s var(--ease-snap),
+    background 0.3s var(--ease-snap),
+    color 0.3s var(--ease-snap),
+    transform 0.35s var(--ease-snap);
 }
 .social-link:hover {
   border-color: var(--signal-orange);
   background: rgba(255, 90, 54, 0.07);
   color: var(--signal-orange);
+  transform: translateX(4px);
 }
 
 .mail-link {
@@ -351,7 +446,86 @@ html {
   color: var(--fog);
 }
 
+/* ---------- responsive overrides ----------
+   The layout is defined with inline styles tuned for desktop; these
+   media queries collapse the multi-column grids on narrow viewports.
+   !important is required to beat the inline style values. */
+@media (max-width: 960px) {
+  .meta-center {
+    display: none;
+  }
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+    padding: 72px 24px 24px !important;
+  }
+  .about-fig {
+    display: none !important;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 44px !important;
+  }
+  .footer-grid > div {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .meta-bar {
+    padding: 14px 24px !important;
+  }
+  .session-line {
+    padding: 16px 24px !important;
+  }
+  .hero-sec {
+    padding: 56px 24px 88px !important;
+  }
+  .hero-frame-pad {
+    padding: 36px 26px 32px !important;
+  }
+  .hero-title {
+    font-size: clamp(38px, 12.5vw, 72px) !important;
+  }
+  .work-sec {
+    padding: 96px 24px 96px !important;
+  }
+  .work-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .blog-inner {
+    padding: 56px 24px 24px !important;
+  }
+  .feed-sec {
+    padding: 24px 24px 96px !important;
+  }
+  .feed-row {
+    grid-template-columns: 96px 1fr !important;
+    gap: 12px 18px !important;
+  }
+  .feed-row > .feed-main {
+    grid-column: 1 / -1;
+  }
+  .feed-arrow {
+    display: none;
+  }
+  .contact-grid {
+    padding: 88px 24px 96px !important;
+  }
+  .footer-grid {
+    padding: 80px 24px 0 !important;
+  }
+}
+
 /* ---------- contact form fields ---------- */
+input,
+textarea {
+  transition: border-color 0.3s var(--ease-snap), box-shadow 0.3s var(--ease-snap);
+}
 input::placeholder,
 textarea::placeholder {
   color: rgba(156, 160, 168, 0.6);
@@ -363,5 +537,5 @@ input:focus,
 textarea:focus {
   outline: none;
   border-color: var(--signal-orange) !important;
-  box-shadow: 0 0 0 1px var(--signal-orange), 0 0 24px rgba(255, 90, 54, 0.25);
+  box-shadow: 0 0 0 1px var(--signal-orange), 0 0 24px rgba(255, 90, 54, 0.18);
 }

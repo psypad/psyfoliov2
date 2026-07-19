@@ -11,6 +11,7 @@ export default function SessionLine({ left, maxWidth = 1440 }: SessionLineProps)
   return (
     <div style={{ position: 'relative', zIndex: 1, borderTop: '1px solid #2A2D32' }}>
       <div
+        className="session-line"
         style={{
           maxWidth,
           margin: '0 auto',

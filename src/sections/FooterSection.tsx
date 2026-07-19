@@ -25,12 +25,13 @@ export default function FooterSection() {
     <footer id="footer" style={{ position: 'relative', borderTop: '1px solid #2A2D32', background: '#0A0B0D', overflow: 'hidden' }}>
       <Reveal>
         <div
+          className="footer-grid"
           style={{
             position: 'relative',
             zIndex: 1,
             maxWidth: 1320,
             margin: '0 auto',
-            padding: '96px 56px 0',
+            padding: '112px 56px 0',
             display: 'grid',
             gridTemplateColumns: 'repeat(12, 1fr)',
             gap: 32,
@@ -41,7 +42,7 @@ export default function FooterSection() {
             <div style={{ ...mono, fontSize: 12, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#FF5A36', marginBottom: 22 }}>
               &gt; ./open-channel
             </div>
-            <h2 style={{ margin: 0, ...display, fontSize: 'clamp(40px, 5vw, 76px)', lineHeight: 0.92, letterSpacing: '-0.025em', color: '#F4F2EA' }}>
+            <h2 style={{ margin: 0, ...display, fontSize: 'clamp(44px, 5.5vw, 84px)', lineHeight: 0.9, letterSpacing: '-0.03em', color: '#F4F2EA' }}>
               Let's build
               <br />
               something
@@ -98,7 +99,7 @@ export default function FooterSection() {
           position: 'relative',
           zIndex: 1,
           maxWidth: 1320,
-          margin: '56px auto 0',
+          margin: '64px auto 0',
           padding: '0 56px',
           display: 'flex',
           flexWrap: 'wrap',
@@ -137,7 +138,7 @@ export default function FooterSection() {
             lineHeight: 0.75,
             letterSpacing: '-0.02em',
             color: 'transparent',
-            WebkitTextStroke: '1px rgba(244,242,234,0.14)',
+            WebkitTextStroke: '1px rgba(244,242,234,0.1)',
             display: 'inline-block',
           }}
         >

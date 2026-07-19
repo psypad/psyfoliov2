@@ -43,11 +43,11 @@ export default function PostReader({ post, onClose }: PostReaderProps) {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 24,
-          padding: '14px 56px',
+          padding: '18px 56px',
           borderBottom: '1px solid #2A2D32',
-          background: 'rgba(10,11,13,0.92)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
+          background: 'rgba(10,11,13,0.78)',
+          backdropFilter: 'blur(16px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(16px) saturate(180%)',
           ...mono,
           fontSize: 12,
           letterSpacing: '0.12em',
@@ -70,7 +70,7 @@ export default function PostReader({ post, onClose }: PostReaderProps) {
         </button>
       </div>
 
-      <article style={{ maxWidth: 820, margin: '0 auto', padding: '72px 40px 96px' }}>
+      <article style={{ maxWidth: 820, margin: '0 auto', padding: '88px 40px 112px', animation: 'enterUp .7s cubic-bezier(.16,1,.3,1) both' }}>
         {/* post meta */}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 26, ...mono, fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
           <span style={{ padding: '4px 10px', background: '#FF5A36', color: '#0A0B0D', fontWeight: 700 }}>
@@ -81,7 +81,7 @@ export default function PostReader({ post, onClose }: PostReaderProps) {
           <span style={{ color: '#9CA0A8' }}>· ~{post.readMinutes} MIN READ</span>
         </div>
 
-        <h1 style={{ margin: '0 0 34px', ...display, fontSize: 'clamp(34px, 4.6vw, 60px)', lineHeight: 0.96, letterSpacing: '-0.02em' }}>
+        <h1 style={{ margin: '0 0 34px', ...display, fontSize: 'clamp(38px, 5vw, 68px)', lineHeight: 0.94, letterSpacing: '-0.025em' }}>
           {post.title}
         </h1>
 

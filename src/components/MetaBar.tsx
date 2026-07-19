@@ -9,6 +9,7 @@ const navLinks = [
 export default function MetaBar({ center }: { center: React.ReactNode }) {
   return (
     <div
+      className="meta-bar"
       style={{
         position: 'sticky',
         top: 0,
@@ -17,11 +18,11 @@ export default function MetaBar({ center }: { center: React.ReactNode }) {
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 24,
-        padding: '14px 56px',
+        padding: '18px 56px',
         borderBottom: '1px solid #2A2D32',
-        background: 'rgba(10,11,13,0.92)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
+        background: 'rgba(10,11,13,0.78)',
+        backdropFilter: 'blur(16px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(16px) saturate(180%)',
         fontFamily: "'JetBrains Mono', monospace",
         fontSize: 12,
         letterSpacing: '0.12em',
@@ -32,7 +33,7 @@ export default function MetaBar({ center }: { center: React.ReactNode }) {
         <span style={{ width: 10, height: 10, background: '#FF5A36', display: 'inline-block' }} />
         psypad.sys
       </a>
-      <div style={{ color: '#9CA0A8', letterSpacing: '0.18em' }}>{center}</div>
+      <div className="meta-center" style={{ color: '#9CA0A8', letterSpacing: '0.18em' }}>{center}</div>
       <nav style={{ display: 'flex', gap: 22 }}>
         {navLinks.map((l) => (
           <a key={l.label} href={l.href} className="link-fog">

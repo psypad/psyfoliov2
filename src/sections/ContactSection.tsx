@@ -20,7 +20,7 @@ const fieldStyle: CSSProperties = {
   ...mono,
   fontSize: 13,
   letterSpacing: '0.08em',
-  transition: 'border-color .15s, box-shadow .15s',
+  transition: 'border-color .3s cubic-bezier(.22,1,.36,1), box-shadow .3s cubic-bezier(.22,1,.36,1)',
 };
 
 const socialIcon: CSSProperties = {
@@ -76,12 +76,13 @@ export default function ContactSection() {
   return (
     <div id="contact" style={{ position: 'relative' }}>
       <section
+        className="contact-grid"
         style={{
           position: 'relative',
           zIndex: 1,
           maxWidth: 1440,
           margin: '0 auto',
-          padding: '96px 56px 96px',
+          padding: 'var(--space-section) 56px 128px',
           display: 'grid',
           gridTemplateColumns: 'minmax(320px, 1fr) minmax(420px, 1.1fr)',
           gap: 72,
@@ -93,7 +94,7 @@ export default function ContactSection() {
           <div style={{ ...mono, fontSize: 12, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#FF5A36', marginBottom: 18 }}>
             &gt; ./open-channel --priority high
           </div>
-          <h1 style={{ margin: '0 0 22px', ...display, fontSize: 'clamp(44px, 5.4vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.025em' }}>
+          <h1 style={{ margin: '0 0 22px', ...display, fontSize: 'clamp(48px, 6vw, 96px)', lineHeight: 0.9, letterSpacing: '-0.03em' }}>
             Get in
             <br />
             <span style={{ color: 'transparent', WebkitTextStroke: '2px #FF5A36' }}>touch</span>
@@ -165,8 +166,8 @@ export default function ContactSection() {
               <span style={{ color: '#9CA0A8' }}>CH/04 — SECURE</span>
             </div>
 
-            <div style={{ padding: '26px 28px 24px' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            <div style={{ padding: '30px 32px 28px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="NAME ..." style={fieldStyle} />
               <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="@COMMS ..." style={fieldStyle} />
               <textarea
@@ -179,7 +180,7 @@ export default function ContactSection() {
             </div>
 
             {/* reading strip + submit */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, marginTop: 18 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, marginTop: 22 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1, minWidth: 0 }}>
                 <span style={{ padding: '3px 8px', background: '#FF5A36', color: '#0A0B0D', ...mono, fontSize: 10, letterSpacing: '0.14em' }}>{readState}</span>
                 <span

@@ -77,15 +77,15 @@ export default function WorkSection() {
 
   return (
     <div id="work">
-      <section style={{ position: 'relative', maxWidth: 1440, margin: '0 auto', padding: '96px 56px 96px' }}>
+      <section className="work-sec" style={{ position: 'relative', maxWidth: 1440, margin: '0 auto', padding: 'var(--space-section) 56px 128px' }}>
         {/* Page header */}
         <Reveal>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'end', justifyContent: 'space-between', gap: 28 }}>
             <div>
-              <div style={{ ...mono, fontSize: 12, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#FF5A36', marginBottom: 18 }}>
+              <div style={{ ...mono, fontSize: 12, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#FF5A36', marginBottom: 22 }}>
                 &gt; ./operations-archive --merge papers
               </div>
-              <h1 style={{ margin: 0, ...display, fontSize: 'clamp(48px, 6.6vw, 96px)', lineHeight: 0.92, letterSpacing: '-0.025em' }}>
+              <h1 style={{ margin: 0, ...display, fontSize: 'clamp(52px, 7.5vw, 112px)', lineHeight: 0.9, letterSpacing: '-0.03em' }}>
                 Selected
                 <br />
                 <span style={{ color: 'transparent', WebkitTextStroke: '2px #FF5A36' }}>Works</span>
@@ -109,7 +109,7 @@ export default function WorkSection() {
                       fontSize: 12,
                       letterSpacing: '0.12em',
                       textTransform: 'uppercase',
-                      transition: 'all .25s',
+                      transition: 'all .3s cubic-bezier(.22,1,.36,1)',
                     }}
                   >
                     [ {f.label} {pad2(f.count)} ]
@@ -128,7 +128,7 @@ export default function WorkSection() {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'flex-end',
-              margin: '44px 0 52px',
+              margin: '52px 0 64px',
               borderBottom: '1px solid #2A2D32',
               paddingBottom: 6,
             }}
@@ -140,7 +140,7 @@ export default function WorkSection() {
         </Reveal>
 
         {/* Card grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 28, alignItems: 'stretch' }}>
+        <div className="work-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 32, alignItems: 'stretch' }}>
           {shown.map((c, i) => (
             <Reveal key={c.id} delay={i * 0.09} style={{ display: 'flex' }}>
               <a
@@ -215,7 +215,7 @@ export default function WorkSection() {
                     position: 'relative',
                     height: 118,
                     borderBottom: '1px solid #2A2D32',
-                    backgroundImage: 'radial-gradient(circle, rgba(255,90,54,0.28) 1px, transparent 1px)',
+                    backgroundImage: 'radial-gradient(circle, rgba(255,90,54,0.22) 1px, transparent 1px)',
                     backgroundSize: '14px 14px',
                     display: 'flex',
                     alignItems: 'center',
@@ -231,7 +231,7 @@ export default function WorkSection() {
                 </div>
 
                 {/* Body */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '22px 20px 20px', flex: 1 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: '26px 24px 24px', flex: 1 }}>
                   <h3 style={{ margin: 0, ...display, fontSize: 24, lineHeight: 1.05, letterSpacing: '-0.01em' }}>{c.title}</h3>
                   <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#9CA0A8', flex: 1 }}>{c.desc}</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>

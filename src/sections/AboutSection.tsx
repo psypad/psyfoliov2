@@ -51,7 +51,7 @@ function Panel({ header, code, children }: { header: string; code: string; child
         width: '100%',
         border: '1px solid #2A2D32',
         background: 'rgba(10,11,13,0.92)',
-        animation: 'panelIn .5s cubic-bezier(.2,.7,.2,1) both',
+        animation: 'panelIn .6s cubic-bezier(.16,1,.3,1) both',
         position: 'relative',
       }}
     >
@@ -88,6 +88,7 @@ export default function AboutSection() {
       <div id="about" ref={ref} style={{ height: '300vh', position: 'relative' }}>
         <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
           <section
+            className="about-grid"
             style={{
               width: '100%',
               maxWidth: 1440,
@@ -95,7 +96,7 @@ export default function AboutSection() {
               padding: '76px 56px 32px',
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
-              gap: 64,
+              gap: 72,
               alignItems: 'center',
             }}
           >
@@ -124,7 +125,7 @@ export default function AboutSection() {
                         fontWeight: 700,
                         letterSpacing: '0.14em',
                         whiteSpace: 'nowrap',
-                        transition: 'all .3s',
+                        transition: 'all .3s cubic-bezier(.22,1,.36,1)',
                       }}
                     >
                       {on ? `0${i + 1}  ${s.label}` : `0${i + 1}`}
@@ -151,9 +152,9 @@ export default function AboutSection() {
                         letterSpacing: '-0.02em',
                         color: on ? '#FF5A36' : 'rgba(255,90,54,0.26)',
                         textShadow: on
-                          ? '0 0 32px rgba(255,90,54,0.55), 0 0 80px rgba(255,90,54,0.25)'
-                          : '0 0 18px rgba(255,90,54,0.14)',
-                        transition: 'color .45s, text-shadow .45s',
+                          ? '0 0 28px rgba(255,90,54,0.38), 0 0 72px rgba(255,90,54,0.16)'
+                          : '0 0 14px rgba(255,90,54,0.08)',
+                        transition: 'color .45s cubic-bezier(.22,1,.36,1), text-shadow .45s cubic-bezier(.22,1,.36,1)',
                       }}
                     >
                       {s.title[0]}
@@ -167,7 +168,7 @@ export default function AboutSection() {
                         fontSize: 15,
                         lineHeight: 1.6,
                         color: on ? '#F4F2EA' : 'rgba(156,160,168,0.45)',
-                        transition: 'color .45s',
+                        transition: 'color .45s cubic-bezier(.22,1,.36,1)',
                       }}
                     >
                       {s.blurb}
@@ -178,7 +179,7 @@ export default function AboutSection() {
             </div>
 
             {/* RIGHT: preview panel */}
-            <div style={{ position: 'relative', minHeight: 480, display: 'flex', alignItems: 'center' }}>
+            <div className="about-fig" style={{ position: 'relative', minHeight: 480, display: 'flex', alignItems: 'center' }}>
               <span aria-hidden="true" style={{ position: 'absolute', top: 0, right: 12, color: '#2A2D32', ...mono, fontSize: 26 }}>+</span>
               <span aria-hidden="true" style={{ position: 'absolute', bottom: 0, left: 12, color: '#2A2D32', ...mono, fontSize: 26 }}>+</span>
               <span aria-hidden="true" style={{ position: 'absolute', top: 8, left: 24, color: '#9CA0A8', ...mono, fontSize: 10, letterSpacing: '0.18em' }}>
@@ -187,7 +188,7 @@ export default function AboutSection() {
 
               {active === 0 && (
                 <Panel header="psypad.terminal" code="TTY/01">
-                  <div style={{ padding: '26px 28px', ...mono, fontSize: 14, lineHeight: 2.05 }}>
+                  <div style={{ padding: '30px 32px', ...mono, fontSize: 14, lineHeight: 2.05 }}>
                     <div style={{ color: '#9CA0A8' }}>
                       $ <span style={{ color: '#F4F2EA' }}>whoami --verbose</span>
                     </div>
@@ -223,7 +224,7 @@ export default function AboutSection() {
 
               {active === 1 && (
                 <Panel header="stack.diagnostics" code="SYS/02">
-                  <div style={{ padding: '26px 28px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  <div style={{ padding: '30px 32px', display: 'flex', flexDirection: 'column', gap: 18 }}>
                     {stack.map((s) => (
                       <div
                         key={s.name}
@@ -253,7 +254,7 @@ export default function AboutSection() {
 
               {active === 2 && (
                 <Panel header="ethos.txt" code="DOC/03">
-                  <div style={{ padding: '30px 28px', ...mono }}>
+                  <div style={{ padding: '32px 32px', ...mono }}>
                     <div style={{ color: '#9CA0A8', fontSize: 13, marginBottom: 22 }}>$ cat ethos.txt</div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                       {ethos.map((e) => (

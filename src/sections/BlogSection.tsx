@@ -36,13 +36,13 @@ export default function BlogSection() {
           while scroll walks the featured posts */}
       <div ref={ref} style={{ height: `${steps * 100}vh`, position: 'relative' }}>
         <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
-          <div style={{ width: '100%', maxWidth: 1180, margin: '0 auto', padding: '72px 56px 24px' }}>
+          <div className="blog-inner" style={{ width: '100%', maxWidth: 1180, margin: '0 auto', padding: '72px 56px 24px' }}>
             {/* Page header */}
             <Reveal>
               <div style={{ ...mono, fontSize: 12, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#FF5A36', marginBottom: 14 }}>
                 &gt; tail -f transmissions.log
               </div>
-              <h1 style={{ margin: 0, ...display, fontSize: 'clamp(38px, 4.6vw, 72px)', lineHeight: 0.92, letterSpacing: '-0.025em' }}>
+              <h1 style={{ margin: 0, ...display, fontSize: 'clamp(42px, 5vw, 80px)', lineHeight: 0.9, letterSpacing: '-0.03em' }}>
                 Notes from <span style={{ color: 'transparent', WebkitTextStroke: '2px #FF5A36' }}>the terminal</span>
               </h1>
             </Reveal>
@@ -118,7 +118,7 @@ export default function BlogSection() {
                     justifyContent: 'center',
                     ...mono,
                     fontSize: 340,
-                    color: 'rgba(255,90,54,0.055)',
+                    color: 'rgba(255,90,54,0.04)',
                     pointerEvents: 'none',
                     lineHeight: 1,
                   }}
@@ -145,7 +145,7 @@ export default function BlogSection() {
                             fontSize: 12,
                             fontWeight: 700,
                             letterSpacing: '0.1em',
-                            transition: 'all .25s',
+                            transition: 'all .3s cubic-bezier(.22,1,.36,1)',
                           }}
                         >
                           {String(i + 1).padStart(2, '0')}
@@ -169,7 +169,7 @@ export default function BlogSection() {
                     justifyContent: 'space-between',
                     gap: 28,
                     padding: '0 28px 28px',
-                    animation: 'featIn .5s cubic-bezier(.2,.7,.2,1) both',
+                    animation: 'featIn .6s cubic-bezier(.16,1,.3,1) both',
                   }}
                 >
                   <div style={{ maxWidth: 720 }}>
@@ -215,7 +215,7 @@ export default function BlogSection() {
       </div>
 
       {/* Feed */}
-      <section style={{ position: 'relative', maxWidth: 1180, margin: '0 auto', padding: '24px 56px 96px' }}>
+      <section className="feed-sec" style={{ position: 'relative', maxWidth: 1180, margin: '0 auto', padding: '24px 56px 128px' }}>
         <Reveal>
           <div
             style={{
@@ -264,7 +264,7 @@ export default function BlogSection() {
                   width: 96,
                   height: 64,
                   border: '1px solid #2A2D32',
-                  backgroundImage: 'radial-gradient(circle, rgba(255,90,54,0.28) 1px, transparent 1px)',
+                  backgroundImage: 'radial-gradient(circle, rgba(255,90,54,0.22) 1px, transparent 1px)',
                   backgroundSize: '10px 10px',
                   display: 'flex',
                   alignItems: 'center',
@@ -274,12 +274,12 @@ export default function BlogSection() {
                 <span style={{ ...mono, fontSize: 22, color: 'rgba(255,90,54,0.65)' }}>{glyphOf(p.kind)}</span>
               </div>
               {/* Title + excerpt */}
-              <div>
+              <div className="feed-main">
                 <h3 style={{ margin: '0 0 7px', ...display, fontSize: 'clamp(19px, 2vw, 26px)', lineHeight: 1.05, letterSpacing: '-0.01em' }}>{p.title}</h3>
                 <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: '#9CA0A8' }}>{p.excerpt}</p>
               </div>
               {/* Arrow */}
-              <span style={{ ...mono, fontSize: 20, color: '#FF5A36' }}>↗</span>
+              <span className="feed-arrow" style={{ ...mono, fontSize: 20, color: '#FF5A36' }}>↗</span>
               {/* latest marker */}
               {i === 0 && (
                 <span style={{ position: 'absolute', top: 14, right: 14, display: 'flex', alignItems: 'center', gap: 7, ...mono, fontSize: 10, letterSpacing: '0.16em', color: '#FF5A36' }}>
