@@ -66,6 +66,75 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* ---------- custom cursor ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.custom-cursor-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.cursor-square {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  transition: width 0.25s var(--ease-snap), height 0.25s var(--ease-snap);
+}
+
+.cursor-square--hover {
+  width: 48px;
+  height: 48px;
+}
+
+.cursor-square__corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+}
+.cursor-square__corner--tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--signal-orange);
+  border-left: 2px solid var(--signal-orange);
+}
+.cursor-square__corner--tr {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--signal-orange);
+  border-right: 2px solid var(--signal-orange);
+}
+.cursor-square__corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--signal-orange);
+  border-left: 2px solid var(--signal-orange);
+}
+.cursor-square__corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--signal-orange);
+  border-right: 2px solid var(--signal-orange);
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal-orange);
+}
+
 /* film grain — felt, not seen */
 body::after {
   content: '';

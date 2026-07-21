@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import CustomCursor from './components/CustomCursor';
 import HudOverlay from './components/HudOverlay';
 import MetaBar from './components/MetaBar';
 import PostReader from './components/PostReader';
@@ -113,6 +114,7 @@ export default function App() {
 
   return (
     <div className="page">
+      <CustomCursor />
       <ScrollProgress />
       <HudOverlay />
       <MetaBar center={label} />
