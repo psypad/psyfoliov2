@@ -34,28 +34,28 @@ const cards: Card[] = [
     glyph: '>_', figLabel: 'FIG.W1 — TERMINAL',
     title: 'Shell',
     desc: 'A post-modern adaptation of the POSIX shell — trimming legacy features and modernizing it into a bare-bones scripting language.',
-    tags: ['RUST'], action: '[ VIEW REPOSITORY ]', href: '#', tilt: '-0.6deg',
+    tags: ['RUST'], action: '[ VIEW REPOSITORY ]', href: 'https://github.com/psypad/rust-shell', tilt: '-0.6deg',
   },
   {
     id: 'malformer', type: 'build', num: 'REC.002', badge: 'SYS.BUILD', badgeColor: '#FF5A36',
     glyph: '☣', figLabel: 'FIG.W2 — CLASSIFIER',
     title: 'Malformer',
     desc: 'Enhancing malware classification and detection with machine learning — exploring how the Transformer architecture can aid malware analysis.',
-    tags: ['PYTHON', 'CUDA'], action: '[ VIEW REPOSITORY ]', href: '#', tilt: '0.5deg',
+    tags: ['PYTHON', 'CUDA'], action: '[ VIEW REPOSITORY ]', href: 'https://github.com/psypad/Malformer', tilt: '0.5deg',
   },
   {
     id: 'yolo', type: 'paper', num: 'DOC.001', badge: 'DOC.PAPER', badgeColor: '#F4F2EA',
     glyph: '¶', figLabel: 'FIG.W3 — RESEARCH',
     title: 'YOLOv8 vs YOLOv11: Malware Image Classification',
     desc: 'A comparative analysis of YOLOv8 and YOLOv11 architectures applied to malware image classification.',
-    tags: ['RESEARCH', 'PDF'], action: '[ READ DOCUMENT ]', href: '#', tilt: '0.7deg',
+    tags: ['RESEARCH', 'PDF'], action: '[ READ DOCUMENT ]', href: 'https://www.researchgate.net/publication/408320110_Comparative_Analysis_of_YOLOv8_and_YOLOv11_for_Malware_Image_Classification', tilt: '0.7deg',
   },
   {
     id: 'resume', type: 'paper', num: 'DOC.002', badge: 'DOC.PAPER', badgeColor: '#F4F2EA',
     glyph: '§', figLabel: 'FIG.W4 — DOSSIER',
     title: 'Resume',
     desc: 'The body of work I want to put out there — roles, builds, and research in one document.',
-    tags: ['PDF'], action: '[ READ DOCUMENT ]', href: '#', tilt: '-0.4deg',
+    tags: ['PDF'], action: '[ READ DOCUMENT ]', href: 'https://drive.google.com/file/d/1ULytBp_iLQrV24xxG4II25wwBNdze8zJ/view?usp=sharing', tilt: '-0.4deg',
   },
 ];
 

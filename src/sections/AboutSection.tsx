@@ -14,33 +14,33 @@ const sections = [
   {
     label: 'BIO',
     title: ['Human behind', 'the handle'],
-    blurb: 'Sylan Padmakumar — full stack engineer writing software from 08.52° N. PSYPAD is the callsign; shipping is the job.',
+    blurb: 'Writing code since 08, psypad is the callsign; shipping is the job.',
   },
   {
     label: 'STACK',
     title: ['Tools of', 'the trade'],
-    blurb: 'Across the stack — typed frontends, node services, data layers, deploy pipelines. Whatever the problem needs.',
+    blurb: 'Across the stack — Baremetal to cloud based applications',
   },
   {
     label: 'ETHOS',
-    title: ['Build at', 'the edge'],
-    blurb: 'Open source by default. Small ships, tight loops, owning the whole system end to end.',
+    title: ['Multi Domains', 'Steep verticals'],
+    blurb: 'Congruent work across multiple domains',
   },
 ];
 
 const stack = [
-  { name: 'TYPESCRIPT', pct: '92%' },
-  { name: 'REACT / UI', pct: '88%' },
-  { name: 'NODE.JS', pct: '90%' },
-  { name: 'DATA / SQL', pct: '78%' },
-  { name: 'INFRA / CI', pct: '74%' },
+  { name: 'C', pct: '92%' },
+  { name: 'C++', pct: '88%' },
+  { name: 'Rust', pct: '90%' },
+  { name: 'ASM', pct: '78%' },
+  { name: 'Python', pct: '74%' },
 ];
 
 const ethos = [
-  { num: '01', text: 'Ship small, ship often', color: '#F4F2EA' },
-  { num: '02', text: 'Own the whole stack', color: '#F4F2EA' },
-  { num: '03', text: 'Default to open source', color: '#F4F2EA' },
-  { num: '04', text: 'Build at the edge', color: '#FF5A36' },
+  { num: '01', text: 'Cybersecurity', color: '#F4F2EA' },
+  { num: '02', text: 'Blockchain', color: '#F4F2EA' },
+  { num: '03', text: 'Embedded & IOT', color: '#F4F2EA' },
+  { num: '04', text: 'Systems Programming', color: '#FF5A36' },
 ];
 
 /** Shared chrome for the three preview panels. */
@@ -195,10 +195,10 @@ export default function AboutSection() {
                     {[
                       ['HANDLE', <span key="v" style={{ color: '#FF5A36' }}>psypad</span>],
                       ['NAME', 'Sylan Padmakumar'],
-                      ['ROLE', 'Full Stack Engineer'],
-                      ['LOC', '08.52° N / 76.94° E // EARTH'],
-                      ['STATUS', <span key="v" style={{ color: '#FF5A36' }}>AVAILABLE FOR WORK</span>],
-                      ['UPTIME', time],
+                      ['ROLE', 'Ingeniarius Machinarum'],
+                      //['LOC', '// EARTH'],
+                      ['STATUS', <span key="v" style={{ color: '#FF5A36' }}>REINVENTING THE WHEEL</span>],
+                      //['UPTIME', time],
                     ].map(([k, v], i) => (
                       <div key={i}>
                         <span style={{ color: '#9CA0A8', display: 'inline-block', minWidth: 90 }}>{k}</span>
