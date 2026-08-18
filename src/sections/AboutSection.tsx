@@ -14,7 +14,7 @@ const sections = [
   {
     label: 'BIO',
     title: ['Human behind', 'the handle'],
-    blurb: 'Writing code since 08, psypad is the callsign; shipping is the job.',
+    blurb: 'Writing code since 08, psypad is the callsign; shipping is the job',
   },
   {
     label: 'STACK',
@@ -236,10 +236,11 @@ export default function AboutSection() {
                             style={{
                               position: 'absolute',
                               inset: '2px auto 2px 2px',
+                              ['--pct' as string]: s.pct,
                               width: s.pct,
                               background: 'repeating-linear-gradient(90deg, #FF5A36 0 8px, transparent 8px 12px)',
                               animation: 'tickIn .8s cubic-bezier(.2,.7,.2,1) both',
-                            }}
+                            } as CSSProperties}
                           />
                         </div>
                         <span style={{ color: '#9CA0A8', textAlign: 'right' }}>{s.pct}</span>

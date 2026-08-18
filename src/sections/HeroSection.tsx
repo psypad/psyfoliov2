@@ -18,7 +18,7 @@ const bootLabels: Array<[number, number, string]> = [
 ];
 
 const tickerText =
-  'INGENIARIUS MACHINARUM  ·  AVAILABLE FOR WORK  ·  FULL STACK ENGINEER  ·  OPEN SOURCE CONTRIBUTOR  ·  PSYPAD.SYS  ·  BUILDING AT THE EDGE  ·    ';
+  'INGENIARIUS MACHINARUM  ·  AVAILABLE FOR WORK  ·  SYSTEMS PROGRAMMING  ·  OPEN SOURCE CONTRIBUTOR  ·  PSYPAD.SYS  ·  BUILDING AT THE EDGE  ·    ';
 
 const networkIconProps = {
   width: 14,

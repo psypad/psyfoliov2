@@ -79,6 +79,8 @@ button:focus-visible {
   inset: 0;
   pointer-events: none;
   z-index: 9998;
+  /* swapped at runtime when orange would blend into whatever sits under the pointer */
+  --cursor-color: var(--signal-orange);
 }
 
 .cursor-square {
@@ -99,30 +101,31 @@ button:focus-visible {
   position: absolute;
   width: 9px;
   height: 9px;
+  transition: border-color 0.2s var(--ease-snap);
 }
 .cursor-square__corner--tl {
   top: 0;
   left: 0;
-  border-top: 2px solid var(--signal-orange);
-  border-left: 2px solid var(--signal-orange);
+  border-top: 2px solid var(--cursor-color);
+  border-left: 2px solid var(--cursor-color);
 }
 .cursor-square__corner--tr {
   top: 0;
   right: 0;
-  border-top: 2px solid var(--signal-orange);
-  border-right: 2px solid var(--signal-orange);
+  border-top: 2px solid var(--cursor-color);
+  border-right: 2px solid var(--cursor-color);
 }
 .cursor-square__corner--bl {
   bottom: 0;
   left: 0;
-  border-bottom: 2px solid var(--signal-orange);
-  border-left: 2px solid var(--signal-orange);
+  border-bottom: 2px solid var(--cursor-color);
+  border-left: 2px solid var(--cursor-color);
 }
 .cursor-square__corner--br {
   bottom: 0;
   right: 0;
-  border-bottom: 2px solid var(--signal-orange);
-  border-right: 2px solid var(--signal-orange);
+  border-bottom: 2px solid var(--cursor-color);
+  border-right: 2px solid var(--cursor-color);
 }
 
 .cursor-dot {
@@ -132,7 +135,8 @@ button:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--signal-orange);
+  background: var(--cursor-color);
+  transition: background-color 0.2s var(--ease-snap);
 }
 
 /* film grain — felt, not seen */
@@ -169,7 +173,7 @@ body::after {
 }
 @keyframes tickIn {
   from { width: 0; }
-  to { width: 100%; }
+  to { width: var(--pct); }
 }
 @keyframes sheen {
   from { transform: translateX(-130%) skewX(-18deg); }
