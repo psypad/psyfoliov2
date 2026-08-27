@@ -1,26 +1,24 @@
 ---
-title: Why I rebuilt my site as a terminal
-date: 2025-12-17
+title: Why I rebuilt my site 
+date: 2026-8-27
 tag: SYSTEMS
-excerpt: Design notes on psypad.sys v2 — the boot sequence, the HUD frame, and designing for signal over noise.
+excerpt: Design notes on the development of new version of my website.
 featured: true
 ---
 
-Portfolio sites all look the same because they're all optimized for the same thing: not scaring recruiters. I decided to optimize for something else — making the site feel like the machine it was built on.
+This was built purely as a test for Claude’s latest model Claude Fable and the design tool provided with Claude, Claude Design.
 
 ## The premise
 
-The site pretends to be a piece of system software. Not a skeuomorphic fake terminal with green phosphor and scanlines — a *design system* borrowed from two places that rarely meet:
+Had a design in mind that i wanted to create, dove deep into web design and frontend technologies, the dive seemed endless until i met Claude.
 
-- Swiss International Style posters: strict grid, flat color blocks, zero border radius.
-- The visual vocabulary of a hacker's machine: boot logs, mono labels, file paths, HUD brackets.
 
 ## The boot sequence
 
-The first thing you see is a loading strip that types through `MOUNTING FILESYSTEM... RESOLVING SYSTEM.USER... STATUS: ONLINE`. It's fake, obviously — but it sets the contract: this site is a *system*, and every page is a module of it.
+Honestly Claude Design is a life saver, i gave it my inspirations and vision it did the rest. The easiest part was handing the designs over to Claude Fable when they had a free week or 2 for the pro subscription. The rest was history.
 
 ## Signal over noise
 
-The discipline that made it work was subtraction. One accent color doing real work. Mono type reserved for metadata, never body copy. Animations that snap instead of ease. Every decorative element earns its place by carrying information — a section number, a timestamp, a status.
+It did a good job of it including this here blog section, something i wanted in my previous iteration of my website. Some people complain about how Claude deleted their codebase and how it’s unreliable, but really i can say its a skill issue ;) 
 
-If a pixel isn't signal, it's noise wearing a costume.
+Just be smart with version control and don’t hand Git over to Claude do the ci/cd yourself, at least then  you have control over how it blows over and if it does, you can always revert with peace of mind. And also having a copy of the code on another storage device helps (better safe than sorry). 

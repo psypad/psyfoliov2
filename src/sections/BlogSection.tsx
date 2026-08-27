@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import Reveal from '../components/Reveal';
 import SessionLine from '../components/SessionLine';
 import { useScrollSteps } from '../hooks/useScrollSteps';
@@ -25,10 +25,98 @@ const channelIconProps = {
 const badgeOf = (kind: 'post' | 'video') => (kind === 'video' ? 'VID.LOG' : 'TXT.LOG');
 const glyphOf = (kind: 'post' | 'video') => (kind === 'video' ? '▶' : '¶');
 
+/** Zero-padded record/page counter, e.g. 3 -> "03". */
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Feed records per page. */
+const PER_PAGE = 6;
+
+type SortOrder = 'newest' | 'oldest';
+
+/** Slug of the genuinely newest post — carries the LATEST marker in either sort order. */
+const latestSlug = posts[0]?.slug;
+
+/** Chip shared by the featured stepper, the sort toggle and the pager. */
+const chip = (on: boolean): CSSProperties => ({
+  cursor: 'pointer',
+  padding: '4px 10px',
+  background: on ? 'rgba(255,90,54,0.12)' : 'transparent',
+  border: `1px solid ${on ? '#FF5A36' : '#2A2D32'}`,
+  color: on ? '#FF5A36' : '#9CA0A8',
+  ...mono,
+  fontSize: 12,
+  fontWeight: 700,
+  letterSpacing: '0.1em',
+  transition: 'all .3s cubic-bezier(.22,1,.36,1)',
+});
+
+/** Orange bracket accents pinned to opposite corners of a panel. */
+function CornerTicks() {
+  return (
+    <>
+      <span aria-hidden="true" style={{ position: 'absolute', top: -3, left: -3, width: 16, height: 16, borderTop: '3px solid #FF5A36', borderLeft: '3px solid #FF5A36' }} />
+      <span aria-hidden="true" style={{ position: 'absolute', bottom: -3, right: -3, width: 16, height: 16, borderBottom: '3px solid #FF5A36', borderRight: '3px solid #FF5A36' }} />
+    </>
+  );
+}
+
+/**
+ * Page numbers to render, collapsing long runs to "···".
+ * Always keeps the first page, the last page and the current page's neighbours.
+ */
+function pageWindow(current: number, total: number): Array<number | '···'> {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const out: Array<number | '···'> = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) out.push('···');
+  for (let i = start; i <= end; i++) out.push(i);
+  if (end < total - 1) out.push('···');
+  out.push(total);
+  return out;
+}
+
 export default function BlogSection() {
   const steps = Math.max(1, featuredPosts.length);
   const { ref, active, scrollToStep } = useScrollSteps(steps);
   const cur = featuredPosts[Math.min(active, featuredPosts.length - 1)];
+
+  const feedRef = useRef<HTMLElement>(null);
+  const [sort, setSort] = useState<SortOrder>('newest');
+  const [page, setPage] = useState(1);
+
+  const ordered = useMemo(
+    () => [...posts].sort((a, b) => (sort === 'newest' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date))),
+    [sort],
+  );
+
+  const total = ordered.length;
+  const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+  const from = total === 0 ? 0 : (page - 1) * PER_PAGE + 1;
+  const to = Math.min(page * PER_PAGE, total);
+  const visible = ordered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+  /** Puts the feed heading back under the meta bar after a page/sort change. */
+  const scrollToFeed = () => {
+    const el = feedRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: el.offsetTop - 72, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  const goToPage = (n: number) => {
+    const next = Math.min(totalPages, Math.max(1, n));
+    if (next === page) return;
+    setPage(next);
+    scrollToFeed();
+  };
+
+  const applySort = (next: SortOrder) => {
+    if (next === sort) return;
+    setSort(next);
+    setPage(1);
+    scrollToFeed();
+  };
 
   return (
     <div id="blog">
@@ -63,8 +151,7 @@ export default function BlogSection() {
                   position: 'relative',
                 }}
               >
-                <span style={{ position: 'absolute', top: -3, left: -3, width: 16, height: 16, borderTop: '3px solid #FF5A36', borderLeft: '3px solid #FF5A36' }} />
-                <span style={{ position: 'absolute', bottom: -3, right: -3, width: 16, height: 16, borderBottom: '3px solid #FF5A36', borderRight: '3px solid #FF5A36' }} />
+                <CornerTicks />
                 <span style={{ ...mono, fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#9CA0A8' }}>/Broadcast channels</span>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', ...mono, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   <a href={site.youtubeUrl} target="_blank" rel="noreferrer" className="btn-ghost" style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '9px 18px' }}>
@@ -129,29 +216,11 @@ export default function BlogSection() {
                 {/* top rail: stepper + dotted line + tag */}
                 <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: 18, padding: '22px 28px', ...mono, fontSize: 12, letterSpacing: '0.12em' }}>
                   <div style={{ display: 'flex', gap: 8 }}>
-                    {featuredPosts.map((p, i) => {
-                      const on = i === active;
-                      return (
-                        <button
-                          key={p.slug}
-                          onClick={() => scrollToStep(i)}
-                          style={{
-                            cursor: 'pointer',
-                            padding: '4px 10px',
-                            background: on ? 'rgba(255,90,54,0.12)' : 'transparent',
-                            border: `1px solid ${on ? '#FF5A36' : '#2A2D32'}`,
-                            color: on ? '#FF5A36' : '#9CA0A8',
-                            ...mono,
-                            fontSize: 12,
-                            fontWeight: 700,
-                            letterSpacing: '0.1em',
-                            transition: 'all .3s cubic-bezier(.22,1,.36,1)',
-                          }}
-                        >
-                          {String(i + 1).padStart(2, '0')}
-                        </button>
-                      );
-                    })}
+                    {featuredPosts.map((p, i) => (
+                      <button key={p.slug} onClick={() => scrollToStep(i)} style={chip(i === active)}>
+                        {pad(i + 1)}
+                      </button>
+                    ))}
                   </div>
                   <span aria-hidden="true" style={{ flex: 1, height: 2, backgroundImage: 'repeating-linear-gradient(90deg, #2A2D32 0 6px, transparent 6px 12px)' }} />
                   <span style={{ padding: '4px 10px', border: '1px solid #2A2D32', color: '#9CA0A8', textTransform: 'uppercase' }}>{cur.tag}</span>
@@ -215,11 +284,13 @@ export default function BlogSection() {
       </div>
 
       {/* Feed */}
-      <section className="feed-sec" style={{ position: 'relative', maxWidth: 1180, margin: '0 auto', padding: '24px 56px 128px' }}>
+      <section ref={feedRef} className="feed-sec" style={{ position: 'relative', maxWidth: 1180, margin: '0 auto', padding: '24px 56px 128px' }}>
         <Reveal>
           <div
+            className="feed-head"
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
               gap: 16,
               marginBottom: 8,
@@ -231,74 +302,146 @@ export default function BlogSection() {
             }}
           >
             <span style={{ color: '#FF5A36' }}>§ FEED</span>
-            <span style={{ flex: 1, height: 1, background: '#2A2D32' }} />
-            <span>SORTED BY LATEST RELEASE</span>
+            <span aria-hidden="true" className="feed-head-rule" style={{ flex: 1, height: 1, background: '#2A2D32' }} />
+            <span id="feed-sort-label" style={{ letterSpacing: '0.12em' }}>&gt; sort</span>
+            <div role="group" aria-labelledby="feed-sort-label" style={{ display: 'flex', gap: 8 }}>
+              <button onClick={() => applySort('newest')} aria-pressed={sort === 'newest'} style={chip(sort === 'newest')}>
+                NEWEST ↓
+              </button>
+              <button onClick={() => applySort('oldest')} aria-pressed={sort === 'oldest'} style={chip(sort === 'oldest')}>
+                OLDEST ↑
+              </button>
+            </div>
           </div>
         </Reveal>
 
-        {posts.map((p, i) => (
-          <Reveal key={p.slug} delay={i * 0.07}>
-            <a
-              href={p.url ?? `#/blog/${p.slug}`}
-              {...(p.url ? { target: '_blank', rel: 'noreferrer' } : {})}
-              className="feed-row"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '120px 96px 1fr auto',
-                alignItems: 'center',
-                gap: 24,
-                padding: '26px 20px',
-                borderBottom: '1px solid #2A2D32',
-                position: 'relative',
-              }}
-            >
-              {/* Date */}
-              <div style={{ ...mono, fontSize: 12, letterSpacing: '0.1em', color: '#9CA0A8', lineHeight: 1.7 }}>
-                <div style={{ color: p.kind === 'video' ? '#FF5A36' : '#F4F2EA' }}>{badgeOf(p.kind)}</div>
-                <div>{p.date}</div>
-              </div>
-              {/* Thumb */}
-              <div
+        {/* keyed by sort+page so the rows remount and replay their reveal on every change */}
+        <div key={`${sort}-${page}`}>
+          {visible.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 0.07}>
+              <a
+                href={p.url ?? `#/blog/${p.slug}`}
+                {...(p.url ? { target: '_blank', rel: 'noreferrer' } : {})}
+                className="feed-row"
                 style={{
-                  position: 'relative',
-                  width: 96,
-                  height: 64,
-                  border: '1px solid #2A2D32',
-                  backgroundImage: 'radial-gradient(circle, rgba(255,90,54,0.22) 1px, transparent 1px)',
-                  backgroundSize: '10px 10px',
-                  display: 'flex',
+                  display: 'grid',
+                  gridTemplateColumns: '120px 96px 1fr auto',
                   alignItems: 'center',
-                  justifyContent: 'center',
+                  gap: 24,
+                  padding: '26px 20px',
+                  borderBottom: '1px solid #2A2D32',
+                  position: 'relative',
                 }}
               >
-                <span style={{ ...mono, fontSize: 22, color: 'rgba(255,90,54,0.65)' }}>{glyphOf(p.kind)}</span>
+                {/* Date */}
+                <div style={{ ...mono, fontSize: 12, letterSpacing: '0.1em', color: '#9CA0A8', lineHeight: 1.7 }}>
+                  <div style={{ color: p.kind === 'video' ? '#FF5A36' : '#F4F2EA' }}>{badgeOf(p.kind)}</div>
+                  <div>{p.date}</div>
+                </div>
+                {/* Thumb */}
+                <div
+                  style={{
+                    position: 'relative',
+                    width: 96,
+                    height: 64,
+                    border: '1px solid #2A2D32',
+                    backgroundImage: 'radial-gradient(circle, rgba(255,90,54,0.22) 1px, transparent 1px)',
+                    backgroundSize: '10px 10px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <span style={{ ...mono, fontSize: 22, color: 'rgba(255,90,54,0.65)' }}>{glyphOf(p.kind)}</span>
+                </div>
+                {/* Title + excerpt */}
+                <div className="feed-main">
+                  <h3 style={{ margin: '0 0 7px', ...display, fontSize: 'clamp(19px, 2vw, 26px)', lineHeight: 1.05, letterSpacing: '-0.01em' }}>{p.title}</h3>
+                  <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: '#9CA0A8' }}>{p.excerpt}</p>
+                </div>
+                {/* Arrow */}
+                <span className="feed-arrow" style={{ ...mono, fontSize: 20, color: '#FF5A36' }}>↗</span>
+                {/* latest marker — follows the newest post onto whichever page it lands */}
+                {p.slug === latestSlug && (
+                  <span style={{ position: 'absolute', top: 14, right: 14, display: 'flex', alignItems: 'center', gap: 7, ...mono, fontSize: 10, letterSpacing: '0.16em', color: '#FF5A36' }}>
+                    <span style={{ width: 6, height: 6, background: '#FF5A36', display: 'inline-block', animation: 'pulse 1.6s ease-in-out infinite' }} />
+                    LATEST
+                  </span>
+                )}
+              </a>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Pager — bookends the channel bar at the top of the module */}
+        {totalPages > 1 && (
+          <Reveal>
+            <nav
+              aria-label="Feed pagination"
+              className="feed-pager"
+              style={{
+                position: 'relative',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 18,
+                margin: '30px 0 0',
+                padding: '14px 22px',
+                border: '1px solid #2A2D32',
+                background: 'rgba(10,11,13,0.92)',
+              }}
+            >
+              <CornerTicks />
+              <span style={{ ...mono, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#9CA0A8' }}>
+                &gt; page <span style={{ color: '#FF5A36' }}>{pad(page)}</span> / {pad(totalPages)} — records {pad(from)}–{pad(to)} of {pad(total)}
+              </span>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  onClick={() => goToPage(page - 1)}
+                  disabled={page === 1}
+                  aria-label="Previous page"
+                  className="carousel-btn"
+                  style={{ padding: '7px 14px', ...mono, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em' }}
+                >
+                  ‹ PREV
+                </button>
+
+                {pageWindow(page, totalPages).map((n, i) =>
+                  n === '···' ? (
+                    <span key={`gap-${i}`} aria-hidden="true" style={{ ...mono, fontSize: 12, color: '#2A2D32', padding: '0 2px' }}>
+                      ···
+                    </span>
+                  ) : (
+                    <button key={n} onClick={() => goToPage(n)} aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined} style={chip(n === page)}>
+                      {pad(n)}
+                    </button>
+                  ),
+                )}
+
+                <button
+                  onClick={() => goToPage(page + 1)}
+                  disabled={page === totalPages}
+                  aria-label="Next page"
+                  className="carousel-btn"
+                  style={{ padding: '7px 14px', ...mono, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em' }}
+                >
+                  NEXT ›
+                </button>
               </div>
-              {/* Title + excerpt */}
-              <div className="feed-main">
-                <h3 style={{ margin: '0 0 7px', ...display, fontSize: 'clamp(19px, 2vw, 26px)', lineHeight: 1.05, letterSpacing: '-0.01em' }}>{p.title}</h3>
-                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: '#9CA0A8' }}>{p.excerpt}</p>
-              </div>
-              {/* Arrow */}
-              <span className="feed-arrow" style={{ ...mono, fontSize: 20, color: '#FF5A36' }}>↗</span>
-              {/* latest marker */}
-              {i === 0 && (
-                <span style={{ position: 'absolute', top: 14, right: 14, display: 'flex', alignItems: 'center', gap: 7, ...mono, fontSize: 10, letterSpacing: '0.16em', color: '#FF5A36' }}>
-                  <span style={{ width: 6, height: 6, background: '#FF5A36', display: 'inline-block', animation: 'pulse 1.6s ease-in-out infinite' }} />
-                  LATEST
-                </span>
-              )}
-            </a>
+            </nav>
           </Reveal>
-        ))}
+        )}
 
         {/* EOF */}
         <div style={{ padding: '26px 20px', ...mono, fontSize: 12, letterSpacing: '0.12em', color: '#9CA0A8' }}>
-          &gt; EOF — {String(posts.length).padStart(2, '0')} TRANSMISSIONS{' '}
+          &gt; {page === totalPages ? 'EOF' : 'CONT'} — {pad(total)} TRANSMISSIONS // SORT {sort === 'newest' ? 'DESC' : 'ASC'}{' '}
           <span style={{ display: 'inline-block', width: 8, height: 14, background: '#FF5A36', verticalAlign: 'middle', animation: 'blink 1.05s steps(1) infinite' }} />
         </div>
       </section>
 
-      <SessionLine left={<>&gt; module 03 // transmissions.log</>} maxWidth={1180} />
+      <SessionLine left={<>&gt; module 03 // transmissions.log // page {pad(page)}/{pad(totalPages)}</>} maxWidth={1180} />
     </div>
   );
 }

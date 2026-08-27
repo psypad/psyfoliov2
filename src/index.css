@@ -380,6 +380,11 @@ body::after {
 .carousel-btn:active {
   transform: scale(0.94);
 }
+/* pager ends: no affordance once you are on the first/last page */
+.carousel-btn:disabled {
+  opacity: 0.28;
+  pointer-events: none;
+}
 
 /* contact social channel row */
 .social-link {
@@ -585,6 +590,18 @@ body::after {
   }
   .feed-arrow {
     display: none;
+  }
+  /* the flexing rule would claim a whole row once the sort chips wrap */
+  .feed-head-rule {
+    display: none;
+  }
+  .feed-head {
+    gap: 12px !important;
+  }
+  .feed-pager {
+    justify-content: center !important;
+    gap: 14px !important;
+    padding: 16px !important;
   }
   .contact-grid {
     padding: 88px 24px 96px !important;
